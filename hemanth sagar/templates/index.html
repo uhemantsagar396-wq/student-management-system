@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 25px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input {
+            padding: 10px;
+            margin: 6px;
+            width: 150px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #1769aa;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Student Management System</h1>
+    <h3>Add Student Details</h3>
+
+    <form action="/add" method="POST">
+        <input name="name" placeholder="Student Name" required>
+        <input name="usn" placeholder="USN" required>
+        <input name="python" type="number" min="0" max="100"
+               placeholder="Python Marks" required>
+        <input name="java" type="number" min="0" max="100"
+               placeholder="Java Marks" required>
+        <input name="maths" type="number" min="0" max="100"
+               placeholder="Maths Marks" required>
+
+        <button type="submit">Calculate & Save</button>
+    </form>
+
+    <h2>All Students Records</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>USN</th>
+            <th>Python</th>
+            <th>Java</th>
+            <th>Maths</th>
+            <th>Total</th>
+            <th>Average</th>
+            <th>Grade</th>
+            <th>Result</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.usn }}</td>
+            <td>{{ s.python }}</td>
+            <td>{{ s.java }}</td>
+            <td>{{ s.maths }}</td>
+            <td>{{ s.total }}</td>
+            <td>{{ "%.2f"|format(s.average) }}</td>
+            <td>{{ s.grade }}</td>
+            <td>{{ s.result }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total Students: {{ students|length }}</h3>
+
+</div>
+</body>
+</html>
